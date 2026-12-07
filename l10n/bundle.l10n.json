@@ -1,0 +1,487 @@
+{
+  "common.copied": {
+    "message": "Copied {0}",
+    "comment": [
+      "{0} is the copied text, e.g. MESSAGE_KEY_Temperature."
+    ]
+  },
+  "common.no": "No",
+  "common.undo": "Undo",
+  "common.yes": "Yes",
+  "debug.attach.notDebugBuild": {
+    "message": "This build was not built with debugging flags, so the debugger may not work properly. Use the \"{0}\" task.",
+    "comment": [
+      "{0} is a task name."
+    ]
+  },
+  "debug.attach.notNative": "Debugging is only available for C apps; this {0} app runs without the debugger.",
+  "debug.breakpoint.pending": "No code for this location in the app",
+  "debug.config.debug": "Debug",
+  "debug.config.debugOn": "Debug on {0}",
+  "debug.config.default": "Run on Pebble emulator",
+  "debug.config.run": "Run",
+  "debug.config.runOn": "Run on {0}",
+  "debug.crashFilter.description": "Pause the debugger on APP_CRASHED.",
+  "debug.crashFilter.label": "App crashes",
+  "debug.ended.connectionClosed": "The emulator closed the debugger connection.",
+  "debug.ended.emulatorStopped": "The {0} emulator stopped.",
+  "debug.ended.gdbExited": "The debugger exited: {0}",
+  "debug.ended.programExited": "The program exited.",
+  "debug.ended.superseded": "A new session replaced this one.",
+  "debug.error.noAppBundle": "No app bundle (.pbw) in build/. Build the app first.",
+  "debug.error.noAppElf": "{0} not found. Build the app first.",
+  "debug.error.noDebugSymbols": "SDK {0} has no debug symbols for {1}.",
+  "debug.error.noFolder": "Open a Pebble project folder to run it on the emulator.",
+  "debug.error.noGdbPort": "The {0} emulator has no gdb port. Stop it and start it again.",
+  "debug.error.noRunningApp": "No app is running on the emulator, so its symbols cannot be located.",
+  "debug.error.notAttached": "The debugger is not attached. Start the session with Debug (F5) instead of Run.",
+  "debug.error.pauseTimeout": "Timed out pausing the emulator",
+  "debug.error.readOnlyVariable": "{0} cannot be changed.",
+  "debug.error.stopTimeout": "Timed out waiting for the target to stop",
+  "debug.error.unknownPlatform": "Unknown Pebble platform \"{0}\".",
+  "debug.install.done": "Installed.",
+  "debug.install.installing": "Installing {0}...",
+  "debug.progress.attaching": "Attaching debugger...",
+  "debug.progress.installing": "Installing...",
+  "debug.progress.startingEmulator": "Starting emulator...",
+  "debug.progress.title": "Pebble {0}",
+  "debug.scope.locals": "Locals",
+  "debug.stopped.crashed": "The app crashed",
+  "emulator.alreadyRunning": "{0} emulator is already running.",
+  "emulator.button.back": {
+    "message": "Back",
+    "comment": [
+      "The watch's Back button"
+    ]
+  },
+  "emulator.button.down": {
+    "message": "Down",
+    "comment": [
+      "The watch's Down button"
+    ]
+  },
+  "emulator.button.select": {
+    "message": "Select",
+    "comment": [
+      "The watch's Select button"
+    ]
+  },
+  "emulator.button.up": {
+    "message": "Up",
+    "comment": [
+      "The watch's Up button"
+    ]
+  },
+  "emulator.error.bootTimeout": "Timeout waiting for firmware to boot",
+  "emulator.error.connectionClosed": "The emulator connection is closed.",
+  "emulator.error.installRejected": "The emulator rejected the app. See the Rebble Emulator output for details.",
+  "emulator.error.installTimeout": "Timed out waiting for the app to install.",
+  "emulator.error.microFlashNotFound": "Micro flash not found at {0}",
+  "emulator.error.noVncDisplay": "Could not find a free VNC display",
+  "emulator.error.notRunning": "The {0} emulator is not running.",
+  "emulator.error.portTimeout": "Timeout waiting for port {0}",
+  "emulator.error.processExited": "Process exited with code {0} while waiting for port {1}",
+  "emulator.error.processExitedVnc": "Process exited while waiting for VNC on port {0}",
+  "emulator.error.pypkjsUnreachable": "Could not connect to pypkjs on port {0}.",
+  "emulator.error.sdkNotFound": "SDK not found at {0}. Please install an SDK first.",
+  "emulator.error.vncNotReady": "VNC not ready on port {0}",
+  "emulator.noneRunning": "No emulators are running.",
+  "emulator.panel.battery": "Battery",
+  "emulator.panel.bluetooth": "Bluetooth",
+  "emulator.panel.bluetoothOff": {
+    "message": "Off",
+    "comment": [
+      "Bluetooth is disconnected"
+    ]
+  },
+  "emulator.panel.bluetoothOn": {
+    "message": "On",
+    "comment": [
+      "Bluetooth is connected"
+    ]
+  },
+  "emulator.panel.buttonTitle": {
+    "message": "{0} ({1})",
+    "comment": [
+      "{0} is a watch button name, {1} its keyboard shortcut."
+    ]
+  },
+  "emulator.panel.reconnect": "Reconnect",
+  "emulator.panel.roundScreen": "{0}x{1} Round",
+  "emulator.panel.sendToAll": "Send to all emulators",
+  "emulator.panel.set": {
+    "message": "Set",
+    "comment": [
+      "Button that sends a value to the emulator"
+    ]
+  },
+  "emulator.panel.settings": "Settings",
+  "emulator.panel.time": "Time",
+  "emulator.panel.title": "Emulator - {0}",
+  "emulator.panel.waiting": "Waiting for emulator...",
+  "emulator.pick.show": "Select emulator to show",
+  "emulator.pick.start": "Select a platform to start",
+  "emulator.pick.stop": "Select emulator to stop",
+  "emulator.pick.target": "Target platform (current: {0})",
+  "emulator.screen.connecting": "Connecting...",
+  "emulator.screen.disconnected": "Disconnected",
+  "emulator.screen.reconnecting": "Reconnecting... ({0}/{1})",
+  "emulator.screen.starting": "Starting...",
+  "emulator.screen.stopped": "Stopped",
+  "emulator.screen.stopping": "Stopping...",
+  "emulator.screen.vncAuthFailed": "VNC auth failed",
+  "emulator.starting": "Starting {0} emulator...",
+  "emulator.state.running": "running",
+  "emulator.state.starting": "starting",
+  "emulator.state.stopped": "stopped",
+  "emulator.state.stopping": "stopping",
+  "emulator.stopped": "{0} emulator stopped.",
+  "emulator.target.name": "Rebble Target Platform",
+  "emulator.target.tooltip": {
+    "message": "Pebble target: {0} ({1}). Click to change.",
+    "comment": [
+      "{0} is the watch model, {1} the platform codename."
+    ]
+  },
+  "emulator.tree.show": "Show Emulator",
+  "emulator.tree.start": "Start Emulator",
+  "home.action.build": "Build",
+  "home.action.debug": "Debug",
+  "home.action.debugTooltip": "Build and debug on the emulator ({0})",
+  "home.action.editManifest": "Edit {0}",
+  "home.action.run": "Run",
+  "home.action.runTooltip": "Build and run on the emulator ({0})",
+  "home.features.configurable": "Settings page",
+  "home.features.configurableHelp": "Adds a Settings button for your app in the Pebble phone app, which opens your configuration page.",
+  "home.features.heading": "Features",
+  "home.features.health": "Health data",
+  "home.features.healthHelp": "Lets the app read steps, sleep and heart rate through the Health API.",
+  "home.features.location": "Location",
+  "home.features.locationHelp": "Lets your PebbleKit JS scripts ask for the phone's location.",
+  "home.features.multiJs": "Split PebbleKit JS into modules",
+  "home.features.multiJsHelp": "Lets files in {0} use {1} to load each other.",
+  "home.hero.nextWatch": "Show on another watch",
+  "home.hero.summary.watchapp.all": "{0} watchapp built for every platform.",
+  "home.hero.summary.watchapp.many": "{0} watchapp built for {1} platforms.",
+  "home.hero.summary.watchapp.one": "{0} watchapp built for 1 platform.",
+  "home.hero.summary.watchface.all": "{0} watchface built for every platform.",
+  "home.hero.summary.watchface.many": "{0} watchface built for {1} platforms.",
+  "home.hero.summary.watchface.one": "{0} watchface built for 1 platform.",
+  "home.hero.untitled": "Untitled app",
+  "home.hero.watchTooltip": "{0}. Click to see the next watch.",
+  "home.identity.author": "Author",
+  "home.identity.authorHelp": "Your name, as shown on the store.",
+  "home.identity.copyUuid": "Copy",
+  "home.identity.heading": "Identity",
+  "home.identity.name": "Name",
+  "home.identity.nameHelp": "Shown in the watch's app menu and the phone app.",
+  "home.identity.noUuid": "No UUID",
+  "home.identity.packageName": "Package name",
+  "home.identity.packageNameHelp": "Lowercase, with no spaces.",
+  "home.identity.sdk": "SDK",
+  "home.identity.sdkHelp": "SDK 2 only builds for the original Pebble.",
+  "home.identity.sdkLegacy": "{0} (legacy)",
+  "home.identity.uuidHelp": "Identifies the app to the watch and the store. Don't change it after you publish.",
+  "home.identity.version": "Version",
+  "home.identity.versionHelp": "major.minor, e.g. {0}",
+  "home.keys.add": "Add key",
+  "home.keys.empty": "Message keys name the values your watchapp and PebbleKit JS send each other.",
+  "home.keys.emptyExample": {
+    "message": "A key called {0} becomes {1} in C.",
+    "comment": [
+      "{0} and {1} are code samples."
+    ]
+  },
+  "home.keys.heading": "Message keys",
+  "home.keys.hint": "Rename or remove keys in the Project sidebar.",
+  "home.kind.heading": "App type",
+  "home.kind.watchapp": "Watchapp",
+  "home.kind.watchappHelp": "Opens from the app menu and can use every button.",
+  "home.kind.watchface": "Watchface",
+  "home.kind.watchfaceHelp": "Replaces the clock. The buttons stay with the system.",
+  "home.language.package": "Pebble Package",
+  "home.platforms.all": "All platforms",
+  "home.platforms.color": "{0}x{1} color",
+  "home.platforms.count": {
+    "message": "{0} of {1}",
+    "comment": [
+      "Number of selected platforms out of the total, e.g. \"3 of 7\"."
+    ]
+  },
+  "home.platforms.heading": "Platforms",
+  "home.platforms.mono": "{0}x{1} black and white",
+  "home.platforms.roundColor": "{0}x{1} round color",
+  "home.platforms.roundMono": "{0}x{1} round black and white",
+  "home.resources.dataFiles.many": "{0} data files",
+  "home.resources.dataFiles.one": "1 data file",
+  "home.resources.fonts.many": "{0} fonts",
+  "home.resources.fonts.one": "1 font",
+  "home.resources.images.many": "{0} images",
+  "home.resources.images.one": "1 image",
+  "home.resources.missing.many": "{0} missing files.",
+  "home.resources.missing.one": "1 missing file.",
+  "home.resources.open": "Open resource manager",
+  "home.resources.thumbMissing": "{0}: file missing",
+  "home.status.saved": "Saved",
+  "home.status.saving": "Saving...",
+  "home.visibility.communication": "When the phone app opens it",
+  "home.visibility.hidden": "Never",
+  "home.visibility.label": "Shows in the app menu",
+  "home.visibility.visible": "Always",
+  "newProject.created": "Created {0}. Open it?",
+  "newProject.creating": "Creating {0}...",
+  "newProject.error.exists": {
+    "message": "{1} already contains a folder called {0}.",
+    "comment": [
+      "{0} is the project name, {1} the chosen folder."
+    ]
+  },
+  "newProject.error.failed": {
+    "message": "Couldn't create the project. {0}",
+    "comment": [
+      "{0} is the error from pebble-tool."
+    ]
+  },
+  "newProject.kind.alloyDetail": "Write a watchapp in JavaScript. Requires SDK 4.9 or higher.",
+  "newProject.kind.cDetail": "Write watchapps and faces in C and PebbleKit JS.",
+  "newProject.kind.placeholder": "What kind of project?",
+  "newProject.kind.rockyDetail": "Write watchfaces with the legacy JavaScript API.",
+  "newProject.location.openLabel": "Create Project Here",
+  "newProject.location.title": "Choose where to create {0}",
+  "newProject.name.placeholder": {
+    "message": "e.g. {0}",
+    "comment": [
+      "{0} is an example project name."
+    ]
+  },
+  "newProject.name.prompt": "Project name",
+  "newProject.open": "Open",
+  "newProject.openNewWindow": "Open in New Window",
+  "newProject.option.javascript": "PebbleKit JS",
+  "newProject.option.javascriptDetail": {
+    "message": "Create a new PebbleKit JS script at {0}",
+    "comment": [
+      "{0} is a file path."
+    ]
+  },
+  "newProject.option.placeholder": "Add anything else? Press Enter to continue.",
+  "newProject.option.simple": "Minimal C file",
+  "newProject.option.simpleDetail": "Starts from an empty C file instead of the sample app.",
+  "newProject.option.worker": "Background worker",
+  "newProject.option.workerDetail": "Adds a background worker that keeps running after the app is closed.",
+  "newProject.title": "New Pebble Project",
+  "pebbleTool.exited": {
+    "message": "{0} exited with code {1}",
+    "comment": [
+      "{0} is a command line, e.g. \"pebble build\"; {1} is the exit code."
+    ]
+  },
+  "pebbleTool.notFound": {
+    "message": "pebble binary not found. Install pebble-tool and ensure it is on your PATH, or set {0} in settings.",
+    "comment": [
+      "Do not translate \"pebble\", \"pebble-tool\" or \"PATH\". {0} is a setting ID."
+    ]
+  },
+  "pebbleTool.spawnFailed": "Failed to spawn pebble: {0}",
+  "project.delete.confirm": {
+    "message": "Delete",
+    "comment": [
+      "Button that deletes a file or folder"
+    ]
+  },
+  "project.delete.message": "Delete \"{0}\"? This cannot be undone.",
+  "project.error.manifestSyntax": "{0} has a syntax error. Fix it in the editor, then try again.",
+  "project.error.noFolder": "Open a Pebble project folder first.",
+  "project.messageKey.addExample": {
+    "message": "e.g. {0} or {1}",
+    "comment": [
+      "{0} and {1} are example message keys."
+    ]
+  },
+  "project.messageKey.addPrompt": {
+    "message": "Available as MESSAGE_KEY_<name> in C and in the message_keys module in JavaScript. Add [N] for an array of N keys.",
+    "comment": [
+      "Do not translate MESSAGE_KEY_ or message_keys."
+    ]
+  },
+  "project.messageKey.addTitle": "Add message key",
+  "project.messageKey.removed": "Removed message key {0}.",
+  "project.messageKey.renamePrompt": "Code that uses the old name needs updating too.",
+  "project.messageKey.renameTitle": "Rename {0}",
+  "project.newFile.alsoCreateHeader": "Also create {0}?",
+  "project.newFile.cPrompt": "Source file name (without extension)",
+  "project.newFile.emptyName": "Name cannot be empty",
+  "project.newFile.example": {
+    "message": "e.g. {0}",
+    "comment": [
+      "{0} is an example file name."
+    ]
+  },
+  "project.newFile.headerPrompt": "Header file name (without extension)",
+  "project.newFile.jsPrompt": "JavaScript file name (without extension)",
+  "project.rename.prompt": "New name",
+  "project.title": "Project",
+  "project.tree.cSource": "C Source",
+  "project.tree.messageKey.array": "An array of {0} keys: {1}",
+  "project.tree.messageKeys.add": "Add Message Key",
+  "project.tree.messageKeys.empty": "Add a key",
+  "project.tree.messageKeys.label": "Message Keys",
+  "project.tree.messageKeys.tooltip": "Names for the values your watchapp and PebbleKit send each other",
+  "project.tree.openFile": "Open",
+  "project.tree.resource.missing": "file missing",
+  "project.tree.resource.missingTooltip": "The file is missing, so the build will fail.",
+  "project.tree.resource.show": "Show in Resource Manager",
+  "project.tree.resource.variants": "Variants: {0}",
+  "project.tree.resources.add": "Add Resources",
+  "project.tree.resources.empty": "Add images, fonts or data",
+  "project.tree.root.open": "Open Project",
+  "project.tree.root.tooltip": "Open the project page",
+  "project.validate.displayName": "Give the app a name people will see on the watch.",
+  "project.validate.messageKeyExists": "There is already a key called {0}.",
+  "project.validate.messageKeyName": "Use letters, numbers and underscores, not starting with a number. Add [N] for an array, e.g. {0}.",
+  "project.validate.packageName": "Use lowercase letters, numbers, dots, dashes or underscores, with no spaces.",
+  "project.validate.sdkVersion": "The SDK version must be 2 or 3.",
+  "project.validate.version": "Use major.minor or major.minor.0, for example 1.2 or 1.2.0. Pebble has no patch versions.",
+  "resources.add": "Add resources",
+  "resources.addDialog.filterAll": "All files",
+  "resources.addDialog.filterResources": "Images, fonts and data",
+  "resources.addDialog.openLabel": "Add to project",
+  "resources.manager.allPlatforms": "All platforms",
+  "resources.manager.automatic": {
+    "message": "Automatic",
+    "comment": [
+      "Let the build choose this option"
+    ]
+  },
+  "resources.manager.characterRegex": "Characters to include",
+  "resources.manager.characterRegexHelp": {
+    "message": "A regular expression. Including fewer characters makes the font smaller, for example {0} for a clock.",
+    "comment": [
+      "{0} is a code sample."
+    ]
+  },
+  "resources.manager.characterRegexPlaceholder": "All characters",
+  "resources.manager.dimensions": "{0}x{1} px",
+  "resources.manager.empty": "No resources yet",
+  "resources.manager.file": "File",
+  "resources.manager.fileMissing": "This file doesn't exist, so the build will fail. Replace it, or remove the resource.",
+  "resources.manager.filter.all": "All",
+  "resources.manager.filter.font": "Fonts",
+  "resources.manager.filter.image": "Images",
+  "resources.manager.filter.raw": "Data",
+  "resources.manager.filterLabel": "Filter resources",
+  "resources.manager.filterPlaceholder": "Filter by name or file",
+  "resources.manager.fontSample": {
+    "message": "The quick brown fox 0123",
+    "comment": [
+      "Sample text for previewing a font. Use a short phrase that shows typical letters of your language."
+    ]
+  },
+  "resources.manager.heading": "Manage resources",
+  "resources.manager.inspectorLabel": "Resource details",
+  "resources.manager.memoryFormatLabel": "Colors in memory",
+  "resources.manager.menuIcon": "App menu icon",
+  "resources.manager.menuIconHelp": "Shown next to the app's name in the watch's app menu. Use a {0} image.",
+  "resources.manager.name": "Name",
+  "resources.manager.nameHelp": "Letters, numbers and underscores only.",
+  "resources.manager.nameHelpFont": "End the name with the font size in pixels, for example {0}.",
+  "resources.manager.noMatch": "Nothing matches this filter.",
+  "resources.manager.openFile": "Open file",
+  "resources.manager.platforms": "Platforms",
+  "resources.manager.platformsHelp": "Only included in builds for the selected platforms",
+  "resources.manager.previewMissing": "Missing",
+  "resources.manager.remove": "Remove from project",
+  "resources.manager.replaceFile": "Replace file",
+  "resources.manager.spaceOptimizationLabel": "Optimize for",
+  "resources.manager.storageFormatLabel": "Stored as",
+  "resources.manager.tileMissing": "File missing",
+  "resources.manager.type": "Type",
+  "resources.manager.typeFilterLabel": {
+    "message": "Show",
+    "comment": [
+      "Label for the resource type filter"
+    ]
+  },
+  "resources.manager.variants": "Platform variants: {0}",
+  "resources.memoryFormat.1Bit": "1-bit black and white",
+  "resources.memoryFormat.1BitPalette": "1-bit palette (2 colors)",
+  "resources.memoryFormat.2BitPalette": "2-bit palette (4 colors)",
+  "resources.memoryFormat.4BitPalette": "4-bit palette (16 colors)",
+  "resources.memoryFormat.8Bit": "8-bit color",
+  "resources.memoryFormat.automatic": "Automatic (smallest)",
+  "resources.memoryFormat.smallestPalette": "Smallest with a palette",
+  "resources.remove.deleteFile": "Remove and delete file",
+  "resources.remove.detail": "Its file, {0}, can stay on disk or go to the trash.",
+  "resources.remove.keepFile": {
+    "message": "Remove",
+    "comment": [
+      "Button that removes a resource from the project but keeps its file"
+    ]
+  },
+  "resources.remove.message": "Remove {0} from the project?",
+  "resources.replaceDialog.openLabel": "Use this file",
+  "resources.replaceDialog.title": "Replace the file for {0}",
+  "resources.size.byte": "1 byte",
+  "resources.size.bytes": "{0} bytes",
+  "resources.size.kilobytes": "{0} KB",
+  "resources.size.megabytes": "{0} MB",
+  "resources.spaceOptimization.memory": "Less memory",
+  "resources.spaceOptimization.storage": "Smaller app",
+  "resources.title": "Resources",
+  "resources.type.bitmap": "Image",
+  "resources.type.font": "Font",
+  "resources.type.pbi": "Image, legacy PBI",
+  "resources.type.pbi8": "Image, legacy 8-bit PBI",
+  "resources.type.png": "Image, legacy PNG",
+  "resources.type.pngTrans": "Image, legacy transparent PNG",
+  "resources.type.raw": "Raw data",
+  "resources.validate.exists": "There is already a resource called {0}.",
+  "resources.validate.fontSize": "End a font's name with its size in pixels, for example {0}.",
+  "resources.validate.name": "Use letters, numbers and underscores, not starting with a number.",
+  "upgrade.confirm.button": "Upgrade",
+  "upgrade.confirm.detail": {
+    "message": "{0} moves the settings in appinfo.json into package.json and deletes appinfo.json. SDK 2 projects also get a new wscript; the old one is kept as {1}.",
+    "comment": [
+      "{0} is a command line and {1} a file name. Do not translate appinfo.json, package.json or wscript."
+    ]
+  },
+  "upgrade.confirm.message": {
+    "message": "Upgrade {0} to package.json?",
+    "comment": [
+      "{0} is the project folder name. Do not translate package.json."
+    ]
+  },
+  "upgrade.done.message": {
+    "message": "Upgraded {0} to package.json.",
+    "comment": [
+      "Do not translate package.json."
+    ]
+  },
+  "upgrade.done.openProject": "Open Project",
+  "upgrade.failed": {
+    "message": "Couldn't upgrade the project. {0}",
+    "comment": [
+      "{0} is the error from pebble-tool."
+    ]
+  },
+  "upgrade.nothingToUpgrade": {
+    "message": "No appinfo.json project in this workspace to upgrade.",
+    "comment": [
+      "Do not translate appinfo.json."
+    ]
+  },
+  "upgrade.offer.dontAskAgain": "Don't Ask Again",
+  "upgrade.offer.message": {
+    "message": "{0} is an older Pebble project that uses SDK 2.0. Upgrade it to SDK 3.0?",
+    "comment": [
+      "{0} is the project folder name. Do not translate appinfo.json or package.json."
+    ]
+  },
+  "upgrade.offer.upgrade": {
+    "message": "Upgrade...",
+    "comment": [
+      "Opens a confirmation before upgrading."
+    ]
+  },
+  "upgrade.progress": "Upgrading {0}..."
+}

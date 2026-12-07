@@ -1,0 +1,570 @@
+{
+  "name": "rebble-vscode",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "rebble",
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:rebble.project",
+    "onView:rebble.emulator",
+    "onDebugResolve:rebble",
+    "onDebugDynamicConfigurations:rebble",
+    "workspaceContains:wscript",
+    "workspaceContains:appinfo.json"
+  ],
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "contributes": {
+    "commands": [
+      {
+        "command": "rebble.newProject",
+        "title": "%command.newProject.title%",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "rebble.upgradeProject",
+        "title": "%command.upgradeProject.title%"
+      },
+      {
+        "command": "rebble.startEmulator",
+        "title": "%command.startEmulator.title%",
+        "icon": "$(add)"
+      },
+      {
+        "command": "rebble.stopEmulator",
+        "title": "%command.stopEmulator.title%",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "rebble.showEmulator",
+        "title": "%command.showEmulator.title%",
+        "icon": "$(device-mobile)"
+      },
+      {
+        "command": "rebble.run",
+        "title": "%command.run.title%",
+        "icon": "$(play)"
+      },
+      {
+        "command": "rebble.debug",
+        "title": "%command.debug.title%",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "rebble.selectTarget",
+        "title": "%command.selectTarget.title%"
+      },
+      {
+        "command": "rebble.project.openSettings",
+        "title": "%command.project.openSettings.title%",
+        "icon": "$(home)"
+      },
+      {
+        "command": "rebble.project.addResource",
+        "title": "%command.project.addResource.title%",
+        "icon": "$(add)"
+      },
+      {
+        "command": "rebble.project.openResources",
+        "title": "%command.project.openResources.title%",
+        "icon": "$(file-media)"
+      },
+      {
+        "command": "rebble.project.removeResource",
+        "title": "%command.project.removeResource.title%",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "rebble.project.openResourceFile",
+        "title": "%command.project.openResourceFile.title%"
+      },
+      {
+        "command": "rebble.project.copyResourceId",
+        "title": "%command.project.copyResourceId.title%"
+      },
+      {
+        "command": "rebble.project.addMessageKey",
+        "title": "%command.project.addMessageKey.title%",
+        "icon": "$(add)"
+      },
+      {
+        "command": "rebble.project.renameMessageKey",
+        "title": "%command.project.renameMessageKey.title%",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "rebble.project.removeMessageKey",
+        "title": "%command.project.removeMessageKey.title%",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "rebble.project.copyMessageKey",
+        "title": "%command.project.copyMessageKey.title%"
+      },
+      {
+        "command": "rebble.project.newCFile",
+        "title": "%command.project.newCFile.title%"
+      },
+      {
+        "command": "rebble.project.newHeader",
+        "title": "%command.project.newHeader.title%"
+      },
+      {
+        "command": "rebble.project.newJsFile",
+        "title": "%command.project.newJsFile.title%"
+      },
+      {
+        "command": "rebble.project.rename",
+        "title": "%command.project.rename.title%"
+      },
+      {
+        "command": "rebble.project.delete",
+        "title": "%command.project.delete.title%"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "rebble",
+          "title": "%viewsContainer.rebble.title%",
+          "icon": "resources/pony.svg"
+        }
+      ]
+    },
+    "views": {
+      "rebble": [
+        {
+          "id": "rebble.project",
+          "name": "%view.project.name%"
+        },
+        {
+          "id": "rebble.emulator",
+          "name": "%view.emulator.name%",
+          "when": "rebble.isPebbleProject"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "rebble.project",
+        "contents": "%viewsWelcome.project.noFolder%",
+        "when": "workbenchState == empty"
+      },
+      {
+        "view": "rebble.project",
+        "contents": "%viewsWelcome.project.notProject%",
+        "when": "workbenchState != empty && rebble.isPebbleProject == false && !rebble.hasLegacyProject"
+      },
+      {
+        "view": "rebble.project",
+        "contents": "%viewsWelcome.project.legacy%",
+        "when": "workbenchState != empty && rebble.isPebbleProject == false && rebble.hasLegacyProject"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "rebble.project.openSettings",
+          "when": "view == rebble.project && rebble.isPebbleProject",
+          "group": "navigation"
+        },
+        {
+          "command": "rebble.startEmulator",
+          "when": "view == rebble.emulator",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rebble.stopEmulator",
+          "when": "view == rebble.emulator && rebble.anyEmulatorRunning",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "rebble.run",
+          "when": "view == rebble.emulator",
+          "group": "inline@1"
+        },
+        {
+          "command": "rebble.debug",
+          "when": "view == rebble.emulator",
+          "group": "inline@2"
+        },
+        {
+          "command": "rebble.startEmulator",
+          "when": "view == rebble.emulator && viewItem == emulatorStopped"
+        },
+        {
+          "command": "rebble.stopEmulator",
+          "when": "view == rebble.emulator && viewItem == emulatorRunning"
+        },
+        {
+          "command": "rebble.showEmulator",
+          "when": "view == rebble.emulator && viewItem == emulatorRunning"
+        },
+        {
+          "command": "rebble.project.newCFile",
+          "when": "view == rebble.project && (viewItem == 'projectGroup.c' || viewItem == 'projectFolder.c' || viewItem == 'projectFile.c' || viewItem == 'projectFile.h')",
+          "group": "1_new@1"
+        },
+        {
+          "command": "rebble.project.newHeader",
+          "when": "view == rebble.project && (viewItem == 'projectGroup.c' || viewItem == 'projectFolder.c' || viewItem == 'projectFile.c' || viewItem == 'projectFile.h')",
+          "group": "1_new@2"
+        },
+        {
+          "command": "rebble.project.newJsFile",
+          "when": "view == rebble.project && (viewItem == 'projectGroup.js' || viewItem == 'projectFolder.js' || viewItem == 'projectFile.js' || viewItem == 'projectFile.json' || viewItem == 'projectFile.ts')",
+          "group": "1_new@1"
+        },
+        {
+          "command": "rebble.project.rename",
+          "when": "view == rebble.project && (viewItem == 'projectFolder.c' || viewItem == 'projectFolder.js' || viewItem == 'projectFile.c' || viewItem == 'projectFile.h' || viewItem == 'projectFile.js' || viewItem == 'projectFile.json' || viewItem == 'projectFile.ts')",
+          "group": "2_edit@1"
+        },
+        {
+          "command": "rebble.project.delete",
+          "when": "view == rebble.project && (viewItem == 'projectFolder.c' || viewItem == 'projectFolder.js' || viewItem == 'projectFile.c' || viewItem == 'projectFile.h' || viewItem == 'projectFile.js' || viewItem == 'projectFile.json' || viewItem == 'projectFile.ts')",
+          "group": "2_edit@2"
+        },
+        {
+          "command": "rebble.project.openSettings",
+          "when": "view == rebble.project && viewItem == projectRoot",
+          "group": "inline"
+        },
+        {
+          "command": "rebble.project.addResource",
+          "when": "view == rebble.project && viewItem == projectResources",
+          "group": "inline"
+        },
+        {
+          "command": "rebble.project.openResources",
+          "when": "view == rebble.project && viewItem == projectResources",
+          "group": "inline"
+        },
+        {
+          "command": "rebble.project.addResource",
+          "when": "view == rebble.project && viewItem == projectResources",
+          "group": "1_new@1"
+        },
+        {
+          "command": "rebble.project.openResources",
+          "when": "view == rebble.project && viewItem == projectResources",
+          "group": "1_new@2"
+        },
+        {
+          "command": "rebble.project.openResourceFile",
+          "when": "view == rebble.project && viewItem == resource",
+          "group": "1_open@1"
+        },
+        {
+          "command": "rebble.project.copyResourceId",
+          "when": "view == rebble.project && viewItem == resource",
+          "group": "2_copy@1"
+        },
+        {
+          "command": "rebble.project.removeResource",
+          "when": "view == rebble.project && viewItem == resource",
+          "group": "3_edit@1"
+        },
+        {
+          "command": "rebble.project.addMessageKey",
+          "when": "view == rebble.project && viewItem == projectMessageKeys",
+          "group": "inline"
+        },
+        {
+          "command": "rebble.project.addMessageKey",
+          "when": "view == rebble.project && viewItem == projectMessageKeys",
+          "group": "1_new@1"
+        },
+        {
+          "command": "rebble.project.renameMessageKey",
+          "when": "view == rebble.project && viewItem == messageKey",
+          "group": "inline@1"
+        },
+        {
+          "command": "rebble.project.removeMessageKey",
+          "when": "view == rebble.project && viewItem == messageKey",
+          "group": "inline@2"
+        },
+        {
+          "command": "rebble.project.copyMessageKey",
+          "when": "view == rebble.project && viewItem == messageKey",
+          "group": "1_copy@1"
+        },
+        {
+          "command": "rebble.project.renameMessageKey",
+          "when": "view == rebble.project && viewItem == messageKey",
+          "group": "2_edit@1"
+        },
+        {
+          "command": "rebble.project.removeMessageKey",
+          "when": "view == rebble.project && viewItem == messageKey",
+          "group": "2_edit@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "rebble.project.removeResource",
+          "when": "false"
+        },
+        {
+          "command": "rebble.project.openResourceFile",
+          "when": "false"
+        },
+        {
+          "command": "rebble.project.copyResourceId",
+          "when": "false"
+        },
+        {
+          "command": "rebble.project.renameMessageKey",
+          "when": "false"
+        },
+        {
+          "command": "rebble.project.removeMessageKey",
+          "when": "false"
+        },
+        {
+          "command": "rebble.project.copyMessageKey",
+          "when": "false"
+        },
+        {
+          "command": "rebble.startEmulator",
+          "when": "rebble.isPebbleProject"
+        },
+        {
+          "command": "rebble.stopEmulator",
+          "when": "rebble.isPebbleProject"
+        },
+        {
+          "command": "rebble.showEmulator",
+          "when": "rebble.isPebbleProject"
+        },
+        {
+          "command": "rebble.run",
+          "when": "rebble.isPebbleProject"
+        },
+        {
+          "command": "rebble.debug",
+          "when": "rebble.isPebbleProject"
+        },
+        {
+          "command": "rebble.selectTarget",
+          "when": "rebble.isPebbleProject"
+        },
+        {
+          "command": "rebble.project.openSettings",
+          "when": "rebble.isPebbleProject"
+        },
+        {
+          "command": "rebble.project.addResource",
+          "when": "rebble.isPebbleProject"
+        },
+        {
+          "command": "rebble.project.openResources",
+          "when": "rebble.isPebbleProject"
+        },
+        {
+          "command": "rebble.project.addMessageKey",
+          "when": "rebble.isPebbleProject"
+        },
+        {
+          "command": "rebble.project.newCFile",
+          "when": "rebble.isPebbleProject"
+        },
+        {
+          "command": "rebble.project.newHeader",
+          "when": "rebble.isPebbleProject"
+        },
+        {
+          "command": "rebble.project.newJsFile",
+          "when": "rebble.isPebbleProject"
+        },
+        {
+          "command": "rebble.project.rename",
+          "when": "false"
+        },
+        {
+          "command": "rebble.project.delete",
+          "when": "false"
+        },
+        {
+          "command": "rebble.upgradeProject",
+          "when": "rebble.hasLegacyProject"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "%configuration.title%",
+      "properties": {
+        "rebble.pebbleToolPath": {
+          "type": "string",
+          "default": "",
+          "description": "%configuration.pebbleToolPath.description%"
+        },
+        "rebble.defaultPlatform": {
+          "type": "string",
+          "enum": [
+            "aplite",
+            "basalt",
+            "chalk",
+            "diorite",
+            "emery",
+            "gabbro"
+          ],
+          "default": "basalt",
+          "description": "%configuration.defaultPlatform.description%"
+        },
+        "rebble.screenshotFps": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 30,
+          "description": "%configuration.screenshotFps.description%"
+        },
+        "rebble.stopEmulatorOnSessionEnd": {
+          "type": "boolean",
+          "default": true,
+          "description": "%configuration.stopEmulatorOnSessionEnd.description%"
+        }
+      }
+    },
+    "breakpoints": [
+      {
+        "language": "c"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "rebble",
+        "label": "%debugger.label%",
+        "when": "rebble.isPebbleProject",
+        "languages": [
+          "c"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "properties": {
+              "platform": {
+                "type": "string",
+                "enum": [
+                  "aplite",
+                  "basalt",
+                  "chalk",
+                  "diorite",
+                  "emery",
+                  "gabbro"
+                ],
+                "description": "%debugger.launch.platform.description%"
+              },
+              "logs": {
+                "type": "boolean",
+                "default": true,
+                "description": "%debugger.launch.logs.description%"
+              },
+              "preLaunchTask": {
+                "type": "string",
+                "description": "%debugger.launch.preLaunchTask.description%"
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "rebble",
+            "request": "launch",
+            "name": "%debugger.initialConfiguration.name%"
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "%debugger.snippet.label%",
+            "description": "%debugger.snippet.description%",
+            "body": {
+              "type": "rebble",
+              "request": "launch",
+              "name": "%debugger.snippet.body.name%",
+              "platform": "${1:basalt}"
+            }
+          }
+        ]
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "rebble",
+        "required": [
+          "task"
+        ],
+        "properties": {
+          "task": {
+            "type": "string",
+            "enum": [
+              "build",
+              "clean"
+            ],
+            "description": "%taskDefinition.task.description%"
+          },
+          "debug": {
+            "type": "boolean",
+            "description": "%taskDefinition.debug.description%"
+          }
+        }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "rebble-gcc",
+        "owner": "rebble",
+        "source": "gcc",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}/build"
+        ],
+        "pattern": {
+          "regexp": "^(.*?):(\\d+):(\\d*):?\\s+(?:fatal\\s+)?(warning|error):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.19.20",
+    "@types/vscode": "^1.110.0",
+    "@vscode/debugprotocol": "^1.68.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.3",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1",
+    "webpack": "^5.105.3",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "@vscode/debugadapter": "^1.68.0",
+    "@vscode/l10n": "^0.0.18"
+  }
+}

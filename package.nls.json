@@ -1,0 +1,85 @@
+{
+  "displayName": "Rebble",
+  "description": "Pebble emulator for VS Code.",
+  "command.startEmulator.title": "Rebble: Start Emulator",
+  "command.stopEmulator.title": "Rebble: Stop Emulator",
+  "command.showEmulator.title": "Rebble: Show Emulator",
+  "command.run.title": "Rebble: Run on Emulator",
+  "command.debug.title": "Rebble: Debug on Emulator",
+  "command.selectTarget.title": "Rebble: Select Target Platform",
+  "command.project.openSettings.title": "Rebble: Open Project",
+  "command.project.addResource.title": "Rebble: Add Resources",
+  "command.project.openResources.title": "Rebble: Open Resource Manager",
+  "command.project.removeResource.title": "Remove from Project",
+  "command.project.openResourceFile.title": "Open File",
+  "command.project.copyResourceId.title": "Copy RESOURCE_ID Constant",
+  "command.project.addMessageKey.title": "Rebble: Add Message Key",
+  "command.project.renameMessageKey.title": "Rename",
+  "command.project.removeMessageKey.title": "Remove",
+  "command.project.copyMessageKey.title": "Copy MESSAGE_KEY Constant",
+  "command.project.newCFile.title": "New Source File (.c)",
+  "command.project.newHeader.title": "New Header File (.h)",
+  "command.project.newJsFile.title": "New JavaScript File",
+  "command.project.rename.title": "Rename",
+  "command.project.delete.title": "Delete",
+  "viewsContainer.rebble.title": "Rebble",
+  "view.project.name": "Project",
+  "view.emulator.name": "Emulators",
+  "configuration.title": "Rebble",
+  "configuration.pebbleToolPath.description": {
+    "message": "Override path to the pebble CLI binary. Leave empty to auto-detect from PATH.",
+    "comment": [
+      "Do not translate \"pebble\" or \"PATH\"."
+    ]
+  },
+  "configuration.defaultPlatform.description": "Default watch platform for emulator.",
+  "configuration.screenshotFps.description": "Emulator display refresh rate (screenshots per second).",
+  "configuration.stopEmulatorOnSessionEnd.description": "Stop the emulator when you stop a run or debug session. Restarting a session always keeps the emulator running.",
+  "debugger.label": "Pebble Emulator",
+  "debugger.launch.platform.description": "Emulator platform to run on. Defaults to the target platform shown in the status bar.",
+  "debugger.launch.logs.description": "Stream app logs to the Debug Console.",
+  "debugger.launch.preLaunchTask.description": {
+    "message": "Task to run first. Defaults to \"rebble: build (debug)\" when debugging and \"rebble: build\" otherwise; set to \"\" to skip building.",
+    "comment": [
+      "Do not translate the task names \"rebble: build (debug)\" and \"rebble: build\"."
+    ]
+  },
+  "debugger.initialConfiguration.name": "Run on Pebble emulator",
+  "debugger.snippet.label": "Rebble: Run on Pebble emulator",
+  "debugger.snippet.description": "Build, install and debug the app on a Pebble emulator.",
+  "debugger.snippet.body.name": {
+    "message": "Run on ${1:basalt}",
+    "comment": [
+      "Keep the \"${1:basalt}\" placeholder unchanged."
+    ]
+  },
+  "taskDefinition.task.description": "The pebble command to run.",
+  "taskDefinition.debug.description": {
+    "message": "Build without optimisations for debugging (pebble build --debug).",
+    "comment": [
+      "Do not translate \"pebble build --debug\"."
+    ]
+  },
+  "command.newProject.title": "Rebble: New Pebble Project...",
+  "viewsWelcome.project.noFolder": {
+    "message": "Create a Pebble watchapp or watchface, or open an existing project.\n[New Pebble Project](command:rebble.newProject)\n[Open Folder](command:vscode.openFolder)",
+    "comment": [
+      "Translate the button labels in [square brackets], but not the command: links after them."
+    ]
+  },
+  "viewsWelcome.project.notProject": {
+    "message": "This folder isn't a Pebble project. \n[New Pebble Project](command:rebble.newProject)\n[Open Folder](command:vscode.openFolder)",
+    "comment": [
+      "Translate the button labels in [square brackets], but not the command: links after them.",
+      "Do not translate package.json or \"pebble\"."
+    ]
+  },
+  "command.upgradeProject.title": "Rebble: Upgrade Project",
+  "viewsWelcome.project.legacy": {
+    "message": "This is an older Pebble project that uses SDK 2.0. Upgrade it to SDK 3.0 to work on it here.\n[Upgrade Project](command:rebble.upgradeProject)",
+    "comment": [
+      "Translate the button label in [square brackets], but not the command: link after it.",
+      "Do not translate appinfo.json or package.json."
+    ]
+  }
+}

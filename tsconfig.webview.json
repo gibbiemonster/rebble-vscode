@@ -1,0 +1,17 @@
+{
+	// Browser-side code for webview panels (bundled to dist/webview by webpack).
+	// May import from src/types/shared.ts and src/data, but nothing that pulls
+	// in 'vscode' or Node modules.
+	"compilerOptions": {
+		"module": "ES2022",
+		"moduleResolution": "Bundler",
+		"target": "ES2022",
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"sourceMap": true,
+		"strict": true,
+		"resolveJsonModule": true,
+		"noEmit": false,
+		"types": []
+	},
+	"include": ["src/webview"]
+}
